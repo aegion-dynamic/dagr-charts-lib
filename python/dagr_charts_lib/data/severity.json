@@ -1,0 +1,17 @@
+{
+  "$comment": "How raw severities read into levels. Both src/logic/events.ts and python/dagr_charts_lib must agree (tests in both read this file).",
+  "cases": [
+    ["FATAL", "critical"], ["crit", "critical"], ["Emergency", "critical"], ["alert", "critical"], ["P1", "critical"], ["Sev 1", "critical"], ["sev_1", "critical"],
+    ["ERROR", "error"], ["err", "error"], ["Failed", "error"], ["High", "error"], ["SEV2", "error"], ["error: disk full", "error"],
+    ["WARN", "warning"], ["Warning", "warning"], ["medium", "warning"], ["minor", "warning"],
+    ["INFO", "info"], ["notice", "info"], ["Low", "info"], ["ok", "info"], ["something else", "info"], ["", "info"], [null, "info"],
+    ["debug", "debug"], ["TRACE", "debug"], ["verbose", "debug"],
+    ["0", "critical"], ["2", "critical"], ["3", "error"], ["4", "warning"], ["5", "info"], ["6", "info"], ["7", "debug"], ["12", "debug"], [3, "error"]
+  ],
+  "mapped": [
+    ["P0", { "p0": "critical" }, "critical"],
+    ["High", { "HIGH": "warning" }, "warning"],
+    ["High", { "p0": "critical" }, "error"],
+    ["x", { "x": "not-a-level" }, "info"]
+  ]
+}

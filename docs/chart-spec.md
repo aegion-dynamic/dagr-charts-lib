@@ -2,7 +2,7 @@
 
 A versioned JSON interchange format for describing charts (and the tables and dashboards they live in) independently of any rendering library. Backends, agents and other services emit documents in this format; the frontend renders them with **Recharts 3.7** today, and other engines (ECharts, Vega-Lite, Observable Plot) later through adapters.
 
-**Status:** spec complete. Step 1 of the migration plan (§12) is implemented in `lib/dagr-spec/`: Zod schema, derived types, `parseSpec`/`validateSpec`, `format`, `resolveColor`, themes, the exported JSON Schema and the examples. The React renderer (`DagrChart`, `DagrDashboard`) is not built yet.
+**Status:** spec complete. Step 1 of the migration plan (§12) is implemented in `src/spec/`: Zod schema, derived types, `parseSpec`/`validateSpec`, `format`, `resolveColor`, themes, the exported JSON Schema and the examples. `DagrChart` (`@dagr/charts-lib/components`) renders `process`, `events`, `funnel` and `table` documents through the widget components (see [mapping.md](mapping.md)); `cartesian`, `polar`, `hierarchy`, `flow` and `DagrDashboard` are not rendered yet.
 
 **v1.1** adds two kinds, `process` (§5.8) and `events` (§5.9). Both are additive (§11.2): v1.0 documents are unchanged. Their behaviour follows the working widgets in dagr-template, `chart.flow@1` and `table.events@1`.
 
@@ -36,7 +36,9 @@ A versioned JSON interchange format for describing charts (and the tables and da
 
 ---
 
-## 2. Component inventory (this repo, today)
+## 2. Component inventory (dagr-charts app, when this spec was written)
+
+The Recharts components of the dagr-charts app that the spec was designed to replace. The widget components in this package are listed in [components.md](components.md).
 
 | React component | Recharts primitives | Pages using it | Spec equivalent |
 | :--- | :--- | ---: | :--- |
@@ -661,9 +663,9 @@ Adapter-only escape hatch: `extensions.recharts = { root?: {...}, axes?: { [id]:
 
 ---
 
-## 8. TypeScript types (`lib/dagr-spec/types.ts`)
+## 8. TypeScript types (`src/spec/types.ts`)
 
-**Implemented.** `lib/dagr-spec/schema.ts` (Zod 4) is the single source of truth; `types.ts` derives every type below with `z.infer`, so the schema and types cannot drift. The sketch below is the readable summary; where they differ, `schema.ts` wins. The main type names are `DagrSpec` (a validated top-level document), `ChartSpec` (any kind except `dashboard`), `CartesianSpec`, `ProcessSpec`, `EventsSpec`, `SeverityLevel`, `Series`, `Axis`, `Color`, `Format` and `DagrChartEvent`.
+**Implemented.** `src/spec/schema.ts` (Zod 4) is the single source of truth; `types.ts` derives every type below with `z.infer`, so the schema and types cannot drift. The sketch below is the readable summary; where they differ, `schema.ts` wins. The main type names are `DagrSpec` (a validated top-level document), `ChartSpec` (any kind except `dashboard`), `CartesianSpec`, `ProcessSpec`, `EventsSpec`, `SeverityLevel`, `Series`, `Axis`, `Color`, `Format` and `DagrChartEvent`.
 
 ```ts
 export type Row = Record<string, string | number | boolean | null>;
@@ -776,11 +778,11 @@ export type DashboardSpec = Envelope & { kind: "dashboard"; grid?: { columns?: n
 export type DagrSpec = CartesianSpec | PolarSpec | HierarchySpec | FlowSpec | FunnelSpec | TableSpec | DashboardSpec;
 ```
 
-The same schema is exported as JSON Schema 2020-12 to `spec/dagr-chart-spec.schema.json` (`npm run spec:schema`) for non-TS producers. Shared pieces (`Color`, `Format`, `Axis`, `Series`, each spec kind…) are named `$defs`. The JSON Schema is generated in input mode, so objects stay open (unknown fields pass, matching `parseSpec`'s warn-and-drop rule), and it cannot express the cross-field rules in §11.4. Producers should treat it as a first check, not full validation.
+The same schema is exported as JSON Schema 2020-12 to `schema/dagr-chart-spec.schema.json` (`npm run schema`) for non-TS producers. Shared pieces (`Color`, `Format`, `Axis`, `Series`, each spec kind…) are named `$defs`. The JSON Schema is generated in input mode, so objects stay open (unknown fields pass, matching `parseSpec`'s warn-and-drop rule), and it cannot express the cross-field rules in §11.4. Producers should treat it as a first check, not full validation.
 
 ---
 
-## 9. Library API (`lib/dagr-spec/`, import from `@/lib/dagr-spec`)
+## 9. Library API (`src/spec/`, import from `@dagr/charts-lib/spec`)
 
 Implemented:
 
@@ -926,14 +928,14 @@ Same chart with semantic colouring instead of a `color` column: `"color": { "rul
 ### 11.1 Artifacts
 | Artifact | Status |
 | :--- | :--- |
-| `lib/dagr-spec/schema.ts` — Zod 4 schema; `parseSpec()` is the only entry point into the renderer | done |
-| `lib/dagr-spec/validate.ts` — cross-field rules (§11.4) | done |
-| `spec/dagr-chart-spec.schema.json` — JSON Schema 2020-12 generated from the Zod schema; a test fails if it is stale | done |
+| `src/spec/schema.ts` — Zod 4 schema; `parseSpec()` is the only entry point into the renderer | done |
+| `src/spec/validate.ts` — cross-field rules (§11.4) | done |
+| `schema/dagr-chart-spec.schema.json` — JSON Schema 2020-12 generated from the Zod schema; a test fails if it is stale | done |
 | `examples/charts/*.json` — the §10 cases plus polar, treemap, sankey, table and dashboard; tests check each passes both `validateSpec` (no errors, no warnings) and the JSON Schema (Ajv) | done |
 | Snapshot tests of the rendered Recharts tree per example | with the renderer (step 2) |
 | `backend/dagr_spec.py` — `emit_spec(dict) -> dict` validating with `jsonschema` before returning | with backend spec endpoints (step 5) |
 
-Run `npm test` for the suite and `npm run spec:schema` after any change to `schema.ts`.
+Run `npm test` for the suite and `npm run schema` after any change to `schema.ts`.
 
 ### 11.2 Version policy
 - `version` is semver. Renderer accepts `^1.x`.
@@ -962,7 +964,7 @@ Run `npm test` for the suite and `npm run spec:schema` after any change to `sche
 | `process` | specified (v1.1); reference implementation: dagr-template `chart.flow@1` |
 | `events` | specified (v1.1); reference implementation: dagr-template `table.events@1` |
 
-The table above is the target for the renderer; nothing in it is rendered yet.
+The table above is the target for a Recharts adapter. Today `DagrChart` covers `process`, `events`, `funnel` and `table` (via the widgets); the rest is not rendered yet.
 
 ### 11.4 Cross-field rules (enforced by `validateSpec`)
 
@@ -989,7 +991,7 @@ Warnings (the document still parses):
 
 ## 12. Migration plan
 
-1. ✅ **`lib/dagr-spec/`** — types, Zod schema, `format()`, `resolveColor()`, theme, JSON Schema export, `examples/charts/`, 107 tests. No UI change.
+1. ✅ **`src/spec/`** — types, Zod schema, `format()`, `resolveColor()`, theme, JSON Schema export, `examples/charts/`, 107 tests. No UI change.
 2. **`DagrChart` for `cartesian`** — bar/line/area/scatter + references + legend/tooltip via existing `ChartContainer`. Port `GroupExposureAnalysis` (uses `HorizontalBarChart` + `ClusteredBarChart`) as the first page.
 3. **Replace the hard-coded pair** — `ComposedChart` and `MultiLineChart` become example 10.5 specs. Port `AttributionTrend` and `GroupAttributionTrend`.
 4. **`scatter` + `table`** — port `AssetAttribution`, `FactorAttribution`, `PortfolioReturns`, `AttributionData`, `AttributionData-2`.

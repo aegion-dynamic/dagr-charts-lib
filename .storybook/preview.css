@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "../src/styles/theme.css";
+@source "../src";
+@source "../stories";
+
+body {
+  font-family: var(--font-sans);
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+}

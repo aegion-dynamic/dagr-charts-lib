@@ -1,0 +1,1420 @@
+{
+  "version": "1.0.0",
+  "groups": [
+    "Numbers",
+    "Charts",
+    "Tables",
+    "Filters",
+    "Text",
+    "Layout"
+  ],
+  "widgets": [
+    {
+      "type": "kpi@1",
+      "family": "kpi",
+      "label": "KPI",
+      "group": "Numbers",
+      "description": "One number, with a sparkline when bound over time.",
+      "component": "KpiWidget",
+      "chartKind": null,
+      "palette": true,
+      "defaultSize": {
+        "w": 3,
+        "h": 2
+      },
+      "usesData": true,
+      "limit": 500,
+      "channels": [
+        {
+          "name": "value",
+          "label": "Value",
+          "kind": "measure",
+          "required": true,
+          "roles": [
+            "measure"
+          ]
+        },
+        {
+          "name": "x",
+          "label": "Over time",
+          "kind": "dimension",
+          "required": false,
+          "roles": [
+            "time",
+            "dimension"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": "format",
+          "label": "Format",
+          "kind": "select",
+          "values": [
+            "number",
+            "integer",
+            "decimal",
+            "currency",
+            "percent"
+          ]
+        },
+        {
+          "name": "compact",
+          "label": "Compact numbers",
+          "kind": "boolean"
+        },
+        {
+          "name": "target",
+          "label": "Target",
+          "kind": "number"
+        }
+      ],
+      "defaults": {
+        "title": "KPI"
+      },
+      "validation": {
+        "needsData": true,
+        "ratio": true,
+        "encodingRoles": {
+          "value": [
+            "measure"
+          ],
+          "x": [
+            "time",
+            "dimension"
+          ]
+        }
+      }
+    },
+    {
+      "type": "chart.line@1",
+      "family": "chart.line",
+      "label": "Line chart",
+      "group": "Charts",
+      "description": "A measure over time or a dimension, one line per series.",
+      "component": "LineChartWidget",
+      "chartKind": "cartesian",
+      "palette": true,
+      "defaultSize": {
+        "w": 6,
+        "h": 3
+      },
+      "usesData": true,
+      "limit": 1000,
+      "channels": [
+        {
+          "name": "x",
+          "label": "X axis",
+          "kind": "dimension",
+          "required": true,
+          "roles": [
+            "time",
+            "dimension"
+          ]
+        },
+        {
+          "name": "y",
+          "label": "Y axis",
+          "kind": "measure",
+          "required": true,
+          "roles": [
+            "measure"
+          ]
+        },
+        {
+          "name": "series",
+          "label": "Series",
+          "kind": "dimension",
+          "required": false,
+          "roles": [
+            "dimension"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": "yFormat",
+          "label": "Value format",
+          "kind": "select",
+          "values": [
+            "number",
+            "integer",
+            "decimal",
+            "currency",
+            "percent"
+          ]
+        },
+        {
+          "name": "legend",
+          "label": "Legend",
+          "kind": "select",
+          "values": [
+            "bottom",
+            "right",
+            "none"
+          ]
+        }
+      ],
+      "defaults": {
+        "title": "Line chart"
+      },
+      "validation": {
+        "needsData": true,
+        "encodingRoles": {
+          "x": [
+            "time",
+            "dimension"
+          ],
+          "y": [
+            "measure"
+          ],
+          "series": [
+            "dimension"
+          ]
+        }
+      }
+    },
+    {
+      "type": "chart.bar@1",
+      "family": "chart.bar",
+      "label": "Bar chart",
+      "group": "Charts",
+      "description": "Compare a measure across categories; stack or group by series.",
+      "component": "BarChartWidget",
+      "chartKind": "cartesian",
+      "palette": true,
+      "defaultSize": {
+        "w": 6,
+        "h": 3
+      },
+      "usesData": true,
+      "limit": 50,
+      "channels": [
+        {
+          "name": "x",
+          "label": "Categories",
+          "kind": "dimension",
+          "required": true,
+          "roles": [
+            "dimension",
+            "time"
+          ]
+        },
+        {
+          "name": "y",
+          "label": "Value",
+          "kind": "measure",
+          "required": true,
+          "roles": [
+            "measure"
+          ]
+        },
+        {
+          "name": "series",
+          "label": "Series",
+          "kind": "dimension",
+          "required": false,
+          "roles": [
+            "dimension"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": "yFormat",
+          "label": "Value format",
+          "kind": "select",
+          "values": [
+            "number",
+            "integer",
+            "decimal",
+            "currency",
+            "percent"
+          ]
+        },
+        {
+          "name": "legend",
+          "label": "Legend",
+          "kind": "select",
+          "values": [
+            "bottom",
+            "right",
+            "none"
+          ]
+        },
+        {
+          "name": "orientation",
+          "label": "Orientation",
+          "kind": "select",
+          "values": [
+            "vertical",
+            "horizontal"
+          ]
+        },
+        {
+          "name": "sort",
+          "label": "Sort",
+          "kind": "select",
+          "values": [
+            "desc",
+            "asc"
+          ]
+        }
+      ],
+      "defaults": {
+        "title": "Bar chart"
+      },
+      "validation": {
+        "needsData": true,
+        "ratio": true,
+        "encodingRoles": {
+          "x": [
+            "dimension",
+            "time"
+          ],
+          "y": [
+            "measure"
+          ],
+          "series": [
+            "dimension"
+          ]
+        }
+      }
+    },
+    {
+      "type": "chart.area@1",
+      "family": "chart.area",
+      "label": "Area chart",
+      "group": "Charts",
+      "description": "Like a line chart, filled; stacks by series.",
+      "component": "AreaChartWidget",
+      "chartKind": "cartesian",
+      "palette": true,
+      "defaultSize": {
+        "w": 6,
+        "h": 3
+      },
+      "usesData": true,
+      "limit": 1000,
+      "channels": [
+        {
+          "name": "x",
+          "label": "X axis",
+          "kind": "dimension",
+          "required": true,
+          "roles": [
+            "time",
+            "dimension"
+          ]
+        },
+        {
+          "name": "y",
+          "label": "Y axis",
+          "kind": "measure",
+          "required": true,
+          "roles": [
+            "measure"
+          ]
+        },
+        {
+          "name": "series",
+          "label": "Series",
+          "kind": "dimension",
+          "required": false,
+          "roles": [
+            "dimension"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": "yFormat",
+          "label": "Value format",
+          "kind": "select",
+          "values": [
+            "number",
+            "integer",
+            "decimal",
+            "currency",
+            "percent"
+          ]
+        },
+        {
+          "name": "legend",
+          "label": "Legend",
+          "kind": "select",
+          "values": [
+            "bottom",
+            "right",
+            "none"
+          ]
+        }
+      ],
+      "defaults": {
+        "title": "Area chart"
+      },
+      "validation": {
+        "needsData": true,
+        "encodingRoles": {
+          "x": [
+            "time",
+            "dimension"
+          ],
+          "y": [
+            "measure"
+          ],
+          "series": [
+            "dimension"
+          ]
+        }
+      }
+    },
+    {
+      "type": "chart.pie@1",
+      "family": "chart.pie",
+      "label": "Pie chart",
+      "group": "Charts",
+      "description": "Shares of a whole.",
+      "component": "PieChartWidget",
+      "chartKind": "polar",
+      "palette": true,
+      "defaultSize": {
+        "w": 4,
+        "h": 3
+      },
+      "usesData": true,
+      "limit": 20,
+      "channels": [
+        {
+          "name": "category",
+          "label": "Slices",
+          "kind": "dimension",
+          "required": true,
+          "roles": [
+            "dimension"
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Value",
+          "kind": "measure",
+          "required": true,
+          "roles": [
+            "measure"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": "format",
+          "label": "Format",
+          "kind": "select",
+          "values": [
+            "number",
+            "integer",
+            "decimal",
+            "currency",
+            "percent"
+          ]
+        },
+        {
+          "name": "centerTotal",
+          "label": "Total in the centre",
+          "kind": "boolean"
+        }
+      ],
+      "defaults": {
+        "title": "Pie chart"
+      },
+      "validation": {
+        "needsData": true,
+        "encodingRoles": {
+          "category": [
+            "dimension"
+          ],
+          "value": [
+            "measure"
+          ]
+        }
+      }
+    },
+    {
+      "type": "table@1",
+      "family": "table",
+      "label": "Table",
+      "group": "Tables",
+      "description": "The rows of a result, with paging and CSV export.",
+      "component": "TableWidget",
+      "chartKind": "table",
+      "palette": true,
+      "defaultSize": {
+        "w": 6,
+        "h": 4
+      },
+      "usesData": true,
+      "limit": 500,
+      "channels": [],
+      "options": [
+        {
+          "name": "pageSize",
+          "label": "Rows per page",
+          "kind": "number"
+        },
+        {
+          "name": "export",
+          "label": "CSV export",
+          "kind": "boolean"
+        }
+      ],
+      "defaults": {
+        "title": "Table",
+        "options": {
+          "pageSize": 25,
+          "export": true
+        }
+      },
+      "validation": {
+        "needsData": true
+      }
+    },
+    {
+      "type": "chart.scatter@1",
+      "family": "chart.scatter",
+      "label": "Scatter / bubble",
+      "group": "Charts",
+      "description": "Two measures against each other, one dot per label.",
+      "component": "ScatterChartWidget",
+      "chartKind": "cartesian",
+      "palette": true,
+      "defaultSize": {
+        "w": 6,
+        "h": 4
+      },
+      "usesData": true,
+      "limit": 500,
+      "channels": [
+        {
+          "name": "x",
+          "label": "X",
+          "kind": "measure",
+          "required": true,
+          "roles": [
+            "measure"
+          ]
+        },
+        {
+          "name": "y",
+          "label": "Y",
+          "kind": "measure",
+          "required": true,
+          "roles": [
+            "measure"
+          ]
+        },
+        {
+          "name": "size",
+          "label": "Bubble size",
+          "kind": "measure",
+          "required": false,
+          "roles": [
+            "measure"
+          ]
+        },
+        {
+          "name": "series",
+          "label": "Colour by",
+          "kind": "dimension",
+          "required": false,
+          "roles": [
+            "dimension"
+          ]
+        },
+        {
+          "name": "label",
+          "label": "One dot per",
+          "kind": "dimension",
+          "required": false,
+          "roles": [
+            "dimension",
+            "id"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": "xFormat",
+          "label": "X format",
+          "kind": "select",
+          "values": [
+            "number",
+            "integer",
+            "decimal",
+            "currency",
+            "percent"
+          ]
+        },
+        {
+          "name": "yFormat",
+          "label": "Y format",
+          "kind": "select",
+          "values": [
+            "number",
+            "integer",
+            "decimal",
+            "currency",
+            "percent"
+          ]
+        }
+      ],
+      "defaults": {
+        "title": "Scatter"
+      },
+      "validation": {
+        "needsData": true,
+        "ratio": true,
+        "encodingRoles": {
+          "x": [
+            "measure"
+          ],
+          "y": [
+            "measure"
+          ],
+          "size": [
+            "measure"
+          ],
+          "series": [
+            "dimension"
+          ],
+          "label": [
+            "dimension",
+            "id"
+          ]
+        },
+        "requiredEncoding": [
+          [
+            "x"
+          ],
+          [
+            "y"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "chart.heatmap@1",
+      "family": "chart.heatmap",
+      "label": "Heatmap",
+      "group": "Charts",
+      "description": "A measure across two dimensions, coloured by value.",
+      "component": "HeatmapWidget",
+      "chartKind": null,
+      "palette": true,
+      "defaultSize": {
+        "w": 6,
+        "h": 4
+      },
+      "usesData": true,
+      "limit": 2000,
+      "channels": [
+        {
+          "name": "x",
+          "label": "Across",
+          "kind": "dimension",
+          "required": true,
+          "roles": [
+            "time",
+            "dimension"
+          ]
+        },
+        {
+          "name": "y",
+          "label": "Down",
+          "kind": "dimension",
+          "required": true,
+          "roles": [
+            "dimension",
+            "id",
+            "time"
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Colour",
+          "kind": "measure",
+          "required": true,
+          "roles": [
+            "measure"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": "scale",
+          "label": "Scale",
+          "kind": "select",
+          "values": [
+            "sequential",
+            "diverging"
+          ]
+        },
+        {
+          "name": "labels",
+          "label": "Show values",
+          "kind": "boolean"
+        }
+      ],
+      "defaults": {
+        "title": "Heatmap"
+      },
+      "validation": {
+        "needsData": true,
+        "ratio": true,
+        "encodingRoles": {
+          "x": [
+            "time",
+            "dimension"
+          ],
+          "y": [
+            "dimension",
+            "id",
+            "time"
+          ],
+          "value": [
+            "measure"
+          ]
+        },
+        "requiredEncoding": [
+          [
+            "x"
+          ],
+          [
+            "y"
+          ],
+          [
+            "value",
+            "color"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "chart.waterfall@1",
+      "family": "chart.waterfall",
+      "label": "Waterfall",
+      "group": "Charts",
+      "description": "How a total builds up step by step.",
+      "component": "WaterfallChartWidget",
+      "chartKind": "cartesian",
+      "palette": true,
+      "defaultSize": {
+        "w": 6,
+        "h": 3
+      },
+      "usesData": true,
+      "limit": 50,
+      "channels": [
+        {
+          "name": "category",
+          "label": "Steps",
+          "kind": "dimension",
+          "required": true,
+          "roles": [
+            "dimension"
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Change",
+          "kind": "measure",
+          "required": true,
+          "roles": [
+            "measure"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": "yFormat",
+          "label": "Value format",
+          "kind": "select",
+          "values": [
+            "number",
+            "integer",
+            "decimal",
+            "currency",
+            "percent"
+          ]
+        }
+      ],
+      "defaults": {
+        "title": "Waterfall"
+      },
+      "validation": {
+        "needsData": true,
+        "encodingRoles": {
+          "category": [
+            "dimension"
+          ],
+          "value": [
+            "measure"
+          ]
+        },
+        "requiredEncoding": [
+          [
+            "category",
+            "x"
+          ],
+          [
+            "value",
+            "y"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "chart.funnel@1",
+      "family": "chart.funnel",
+      "label": "Funnel",
+      "group": "Charts",
+      "description": "Stages in order, with conversion between them.",
+      "component": "FunnelChartWidget",
+      "chartKind": "funnel",
+      "palette": true,
+      "defaultSize": {
+        "w": 4,
+        "h": 4
+      },
+      "usesData": true,
+      "limit": 20,
+      "channels": [
+        {
+          "name": "category",
+          "label": "Stages",
+          "kind": "dimension",
+          "required": true,
+          "roles": [
+            "dimension"
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Count",
+          "kind": "measure",
+          "required": true,
+          "roles": [
+            "measure"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": "show",
+          "label": "Convert from",
+          "kind": "select",
+          "values": [
+            "previous",
+            "first"
+          ]
+        }
+      ],
+      "defaults": {
+        "title": "Funnel"
+      },
+      "validation": {
+        "needsData": true,
+        "encodingRoles": {
+          "category": [
+            "dimension"
+          ],
+          "value": [
+            "measure"
+          ]
+        },
+        "requiredEncoding": [
+          [
+            "category",
+            "x"
+          ],
+          [
+            "value",
+            "y"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "chart.treemap@1",
+      "family": "chart.treemap",
+      "label": "Treemap",
+      "group": "Charts",
+      "description": "Areas sized by a measure, grouped by a parent.",
+      "component": "TreemapChartWidget",
+      "chartKind": "hierarchy",
+      "palette": true,
+      "defaultSize": {
+        "w": 6,
+        "h": 4
+      },
+      "usesData": true,
+      "limit": 200,
+      "channels": [
+        {
+          "name": "category",
+          "label": "Tiles",
+          "kind": "dimension",
+          "required": true,
+          "roles": [
+            "dimension",
+            "id"
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Size",
+          "kind": "measure",
+          "required": true,
+          "roles": [
+            "measure"
+          ]
+        },
+        {
+          "name": "series",
+          "label": "Group",
+          "kind": "dimension",
+          "required": false,
+          "roles": [
+            "dimension"
+          ]
+        }
+      ],
+      "options": [],
+      "defaults": {
+        "title": "Treemap"
+      },
+      "validation": {
+        "needsData": true,
+        "encodingRoles": {
+          "category": [
+            "dimension",
+            "id"
+          ],
+          "series": [
+            "dimension"
+          ],
+          "value": [
+            "measure"
+          ]
+        },
+        "requiredEncoding": [
+          [
+            "category",
+            "label"
+          ],
+          [
+            "value",
+            "size"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "filter.select@1",
+      "family": "filter.select",
+      "label": "Select filter",
+      "group": "Filters",
+      "description": "Pick values of a dimension; widgets filtering on its param follow.",
+      "component": "FilterSelectWidget",
+      "chartKind": null,
+      "palette": true,
+      "defaultSize": {
+        "w": 3,
+        "h": 1
+      },
+      "usesData": true,
+      "limit": 500,
+      "filter": {
+        "paramType": "string"
+      },
+      "channels": [
+        {
+          "name": "value",
+          "label": "Values from",
+          "kind": "dimension",
+          "required": true,
+          "roles": [
+            "dimension",
+            "id"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": "label",
+          "label": "Label",
+          "kind": "text"
+        },
+        {
+          "name": "searchable",
+          "label": "Searchable",
+          "kind": "boolean"
+        }
+      ],
+      "defaults": {
+        "options": {
+          "label": "Filter",
+          "searchable": true
+        }
+      },
+      "validation": {
+        "filter": true,
+        "needsData": true
+      }
+    },
+    {
+      "type": "filter.dateRange@1",
+      "family": "filter.dateRange",
+      "label": "Date range filter",
+      "group": "Filters",
+      "description": "A date range other widgets filter their time column by.",
+      "component": "FilterDateRangeWidget",
+      "chartKind": null,
+      "palette": true,
+      "defaultSize": {
+        "w": 3,
+        "h": 1
+      },
+      "usesData": false,
+      "filter": {
+        "paramType": "dateRange"
+      },
+      "channels": [],
+      "options": [],
+      "defaults": {
+        "options": {
+          "presets": [
+            "last7d",
+            "last30d",
+            "last90d",
+            "ytd",
+            "custom"
+          ]
+        }
+      },
+      "validation": {
+        "filter": true
+      }
+    },
+    {
+      "type": "filter.orgUnit@1",
+      "family": "filter.orgUnit",
+      "label": "Org unit filter",
+      "group": "Filters",
+      "description": "Pick an org unit; widgets filtering on its param follow.",
+      "component": null,
+      "chartKind": null,
+      "palette": false,
+      "validation": {
+        "filter": true
+      }
+    },
+    {
+      "type": "text.markdown@1",
+      "family": "text.markdown",
+      "label": "Text",
+      "group": "Text",
+      "description": "Markdown with LaTeX math and {{ $param }} values.",
+      "component": null,
+      "chartKind": null,
+      "palette": true,
+      "defaultSize": {
+        "w": 4,
+        "h": 2
+      },
+      "usesData": false,
+      "channels": [],
+      "options": [],
+      "defaults": {
+        "content": "## Heading\n\nWrite here. Inline math: $E = mc^2$."
+      },
+      "validation": {}
+    },
+    {
+      "type": "container@1",
+      "family": "container",
+      "label": "Container",
+      "group": "Layout",
+      "description": "Lays out nested widgets in slots (tabs, grid).",
+      "component": null,
+      "chartKind": null,
+      "palette": false,
+      "validation": {}
+    },
+    {
+      "type": "pin@1",
+      "family": "pin",
+      "label": "Pin",
+      "group": "Layout",
+      "description": "Shows a widget pinned from another dashboard.",
+      "component": null,
+      "chartKind": null,
+      "palette": false,
+      "validation": {}
+    },
+    {
+      "type": "gauge@1",
+      "family": "gauge",
+      "label": "Gauge",
+      "group": "Numbers",
+      "description": "One score on a half-circle dial with coloured bands (a risk or health score).",
+      "component": "GaugeWidget",
+      "chartKind": "polar",
+      "palette": true,
+      "defaultSize": {
+        "w": 4,
+        "h": 3
+      },
+      "usesData": true,
+      "limit": 1,
+      "channels": [
+        {
+          "name": "value",
+          "label": "Score",
+          "kind": "measure",
+          "required": true,
+          "roles": [
+            "measure"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": "min",
+          "label": "Minimum",
+          "kind": "number"
+        },
+        {
+          "name": "max",
+          "label": "Maximum",
+          "kind": "number"
+        },
+        {
+          "name": "format",
+          "label": "Format",
+          "kind": "select",
+          "values": [
+            "number",
+            "integer",
+            "decimal",
+            "currency",
+            "percent"
+          ]
+        },
+        {
+          "name": "caption",
+          "label": "Caption ({column} placeholders)",
+          "kind": "text"
+        }
+      ],
+      "defaults": {
+        "title": "Gauge",
+        "options": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "validation": {
+        "needsData": true,
+        "encodingRoles": {
+          "value": [
+            "measure"
+          ]
+        },
+        "requiredEncoding": [
+          [
+            "value"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "stat.strip@1",
+      "family": "stat.strip",
+      "label": "Stat strip",
+      "group": "Numbers",
+      "description": "Counts by category in one strip, each with its share (stages, statuses).",
+      "component": "StatStripWidget",
+      "chartKind": null,
+      "palette": true,
+      "defaultSize": {
+        "w": 6,
+        "h": 2
+      },
+      "usesData": true,
+      "limit": 12,
+      "channels": [
+        {
+          "name": "category",
+          "label": "Category",
+          "kind": "dimension",
+          "required": true,
+          "roles": [
+            "dimension"
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Value",
+          "kind": "measure",
+          "required": true,
+          "roles": [
+            "measure"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": "format",
+          "label": "Format",
+          "kind": "select",
+          "values": [
+            "number",
+            "integer",
+            "decimal",
+            "currency",
+            "percent"
+          ]
+        },
+        {
+          "name": "showShare",
+          "label": "Show share",
+          "kind": "boolean"
+        }
+      ],
+      "defaults": {
+        "title": "Stat strip"
+      },
+      "validation": {
+        "needsData": true,
+        "encodingRoles": {
+          "category": [
+            "dimension"
+          ],
+          "value": [
+            "measure"
+          ]
+        },
+        "requiredEncoding": [
+          [
+            "category",
+            "x"
+          ],
+          [
+            "value",
+            "y"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "chart.flow@1",
+      "family": "chart.flow",
+      "label": "Process flow",
+      "group": "Charts",
+      "description": "A list of items binned into the stages of a process, drawn as a state machine.",
+      "component": "ProcessFlowWidget",
+      "chartKind": "process",
+      "palette": true,
+      "defaultSize": {
+        "w": 8,
+        "h": 3
+      },
+      "usesData": true,
+      "limit": 5000,
+      "raw": {},
+      "channels": [
+        {
+          "name": "category",
+          "label": "Stage",
+          "kind": "dimension",
+          "required": true,
+          "roles": [
+            "dimension"
+          ]
+        },
+        {
+          "name": "label",
+          "label": "Item",
+          "kind": "dimension",
+          "required": false,
+          "roles": [
+            "id",
+            "dimension"
+          ]
+        },
+        {
+          "name": "detail",
+          "label": "Item detail",
+          "kind": "dimension",
+          "required": false,
+          "roles": [
+            "dimension",
+            "id",
+            "time"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": "maxItems",
+          "label": "Items listed on hover",
+          "kind": "number"
+        }
+      ],
+      "defaults": {
+        "title": "Process flow"
+      },
+      "validation": {
+        "needsData": true,
+        "encodingRoles": {
+          "category": [
+            "dimension"
+          ],
+          "label": [
+            "dimension",
+            "id"
+          ]
+        },
+        "requiredEncoding": [
+          [
+            "category",
+            "x"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "table.events@1",
+      "family": "table.events",
+      "label": "Event list",
+      "group": "Tables",
+      "description": "Events or log lines with severity and time, newest first.",
+      "component": "EventListWidget",
+      "chartKind": "events",
+      "palette": true,
+      "defaultSize": {
+        "w": 8,
+        "h": 4
+      },
+      "usesData": true,
+      "limit": 2000,
+      "raw": {
+        "orderBy": {
+          "channel": "time",
+          "dir": "desc"
+        }
+      },
+      "channels": [
+        {
+          "name": "time",
+          "label": "Time",
+          "kind": "dimension",
+          "required": true,
+          "roles": [
+            "time",
+            "dimension"
+          ]
+        },
+        {
+          "name": "severity",
+          "label": "Severity",
+          "kind": "dimension",
+          "required": true,
+          "roles": [
+            "dimension"
+          ]
+        },
+        {
+          "name": "message",
+          "label": "Log line",
+          "kind": "dimension",
+          "required": true,
+          "roles": [
+            "dimension",
+            "id"
+          ]
+        },
+        {
+          "name": "source",
+          "label": "Source",
+          "kind": "dimension",
+          "required": false,
+          "roles": [
+            "dimension",
+            "id"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "name": "pageSize",
+          "label": "Rows shown",
+          "kind": "number"
+        },
+        {
+          "name": "order",
+          "label": "Order",
+          "kind": "select",
+          "values": [
+            "desc",
+            "asc",
+            "query"
+          ]
+        },
+        {
+          "name": "search",
+          "label": "Search box",
+          "kind": "boolean"
+        }
+      ],
+      "defaults": {
+        "title": "Events",
+        "options": {
+          "pageSize": 50
+        }
+      },
+      "validation": {
+        "needsData": true,
+        "encodingRoles": {
+          "time": [
+            "time",
+            "dimension"
+          ],
+          "severity": [
+            "dimension"
+          ],
+          "message": [
+            "dimension",
+            "id"
+          ],
+          "source": [
+            "dimension",
+            "id"
+          ]
+        },
+        "requiredEncoding": [
+          [
+            "time",
+            "x"
+          ],
+          [
+            "severity"
+          ],
+          [
+            "message",
+            "label"
+          ]
+        ]
+      }
+    }
+  ]
+}

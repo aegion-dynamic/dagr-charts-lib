@@ -92,7 +92,7 @@
       "label": "Line chart",
       "group": "Charts",
       "description": "A measure over time or a dimension, one line per series.",
-      "component": "SeriesChartWidget",
+      "component": "LineChartWidget",
       "chartKind": "cartesian",
       "palette": true,
       "defaultSize": {
@@ -287,7 +287,7 @@
       "label": "Area chart",
       "group": "Charts",
       "description": "Like a line chart, filled; stacks by series.",
-      "component": "SeriesChartWidget",
+      "component": "AreaChartWidget",
       "chartKind": "cartesian",
       "palette": true,
       "defaultSize": {
