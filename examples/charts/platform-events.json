@@ -1,0 +1,26 @@
+{
+  "$schema": "https://dagr.dev/schemas/chart-spec/1.0.json",
+  "version": "1.1.0",
+  "id": "platform-events",
+  "kind": "events",
+  "title": "Platform events",
+  "data": [
+    { "ts": "2026-12-03T14:00:00Z", "severity": "INFO", "service": "dag-executor", "line": "pipeline projects.evm run 4812 started (trigger=schedule, nodes=14)" },
+    { "ts": "2026-12-03T13:58:23Z", "severity": "WARN", "service": "data-source-service", "line": "column contract_omr has 3 null values in version 57; treated as 0 in sum()" },
+    { "ts": "2026-12-03T13:56:46Z", "severity": "ERROR", "service": "adapter.primavera", "line": "GET /api/v2/projects/OG-004/activities failed: 504 Gateway Timeout after 30000ms (attempt 3/3)" },
+    { "ts": "2026-12-03T13:55:09Z", "severity": "CRITICAL", "service": "dag-executor", "line": "pipeline finance.pnl run 4813 failed: node fx_convert raised KeyError('OMR→USD rate missing for 2026-12-02')" },
+    { "ts": "2026-12-03T13:53:32Z", "severity": "notice", "service": "auth", "line": "user role binding changed: qhse-lead → qhse-manager" },
+    { "ts": "2026-12-03T13:51:55Z", "severity": "debug", "service": "scheduler", "line": "tick 2026-12-03T13:50:00Z: 6 due, 2 skipped (already running)" },
+    { "ts": "2026-12-03T13:50:18Z", "severity": "P0", "service": "adapter.sap", "line": "RFC connection pool exhausted; all SAP extracts paused" }
+  ],
+  "events": {
+    "timeKey": "ts",
+    "severityKey": "severity",
+    "messageKey": "line",
+    "sourceKey": "service",
+    "severityMap": { "P0": "critical" },
+    "order": "desc",
+    "pageSize": 50
+  },
+  "interactions": { "select": { "enabled": true, "mode": "single", "field": "ts" } }
+}

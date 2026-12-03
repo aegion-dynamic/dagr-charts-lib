@@ -1,0 +1,790 @@
+/*
+ * @dagr/charts-lib theme.
+ *
+ * Import once, after Tailwind, in an app that builds CSS with Tailwind v4:
+ *
+ *   @import "tailwindcss";
+ *   @import "@dagr/charts-lib/theme.css";
+ *   @source "../node_modules/@dagr/charts-lib/src";
+ *
+ * 1. Carbon tokens (--cds-*) for the white / g10 / g90 / g100 themes, from @carbon/themes 11.x.
+ *    Light = white, dark (.dark) = g100; data-carbon-theme="..." picks one on a subtree.
+ *    Every selector is wrapped in :where(), so any token the app defines itself wins.
+ * 2. Tailwind v4 @theme mapping (bg-cds-*, text-cds-*, border-cds-*, radius, fonts) and the
+ *    Carbon type / focus utilities the components use (type-body-01, focus-cds, ...).
+ * 3. The chart palette (--viz-*) on .dash-viz: categorical slots, diverging poles, sequential
+ *    and diverging ramps, status colours; light and dark.
+ *
+ * Source: dagr-template frontend/src/app/globals.css and components/dashboards/widgets/dashboard-viz.css.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+/* 1. Carbon tokens ------------------------------------------------------ */
+
+:where(:root),
+:where([data-carbon-theme="white"]) {
+  color-scheme: light;
+  --cds-background: #ffffff;
+  --cds-background-hover: rgba(141,141,141,0.12);
+  --cds-background-active: rgba(141,141,141,0.5);
+  --cds-background-selected: rgba(141,141,141,0.2);
+  --cds-background-inverse: #393939;
+  --cds-background-brand: #0f62fe;
+  --cds-layer-01: #f4f4f4;
+  --cds-layer-hover-01: #e8e8e8;
+  --cds-layer-02: #ffffff;
+  --cds-layer-03: #f4f4f4;
+  --cds-layer-accent-01: #e0e0e0;
+  --cds-field-01: #f4f4f4;
+  --cds-field-02: #ffffff;
+  --cds-border-subtle-00: #e0e0e0;
+  --cds-border-subtle-01: #c6c6c6;
+  --cds-border-strong-01: #8d8d8d;
+  --cds-border-interactive: #0f62fe;
+  --cds-text-primary: #161616;
+  --cds-text-secondary: #525252;
+  --cds-text-placeholder: rgba(22,22,22,0.4);
+  --cds-text-helper: #6f6f6f;
+  --cds-text-on-color: #ffffff;
+  --cds-text-disabled: rgba(22,22,22,0.25);
+  --cds-text-error: #da1e28;
+  --cds-text-inverse: #ffffff;
+  --cds-link-primary: #0f62fe;
+  --cds-link-primary-hover: #0043ce;
+  --cds-link-visited: #8a3ffc;
+  --cds-icon-primary: #161616;
+  --cds-icon-secondary: #525252;
+  --cds-icon-on-color: #ffffff;
+  --cds-icon-disabled: rgba(22,22,22,0.25);
+  --cds-icon-inverse: #ffffff;
+  --cds-icon-interactive: #0f62fe;
+  --cds-text-on-color-disabled: #8d8d8d;
+  --cds-interactive: #0f62fe;
+  --cds-focus: #0f62fe;
+  --cds-focus-inset: #ffffff;
+  --cds-highlight: #d0e2ff;
+  --cds-support-error: #da1e28;
+  --cds-support-success: #24a148;
+  --cds-support-warning: #f1c21b;
+  --cds-support-info: #0043ce;
+  --cds-support-caution-major: #ff832b;
+  --cds-support-caution-minor: #f1c21b;
+  --cds-overlay: rgba(0,0,0,0.6);
+  --cds-skeleton-background: #e8e8e8;
+  --cds-skeleton-element: #c6c6c6;
+  --cds-toggle-off: #8d8d8d;
+  --cds-button-primary: #0f62fe;
+  --cds-button-primary-hover: #0050e6;
+  --cds-button-primary-active: #002d9c;
+  --cds-button-secondary: #393939;
+  --cds-button-secondary-hover: #474747;
+  --cds-button-tertiary: #0f62fe;
+  --cds-button-tertiary-hover: #0050e6;
+  --cds-button-danger-primary: #da1e28;
+  --cds-button-danger-hover: #b81921;
+  --cds-button-danger-secondary: #da1e28;
+  --cds-button-disabled: #c6c6c6;
+  --cds-button-separator: #e0e0e0;
+  --cds-tag-background-blue: #d0e2ff;
+  --cds-tag-color-blue: #0043ce;
+  --cds-tag-background-green: #a7f0ba;
+  --cds-tag-color-green: #0e6027;
+  --cds-tag-background-red: #ffd7d9;
+  --cds-tag-color-red: #a2191f;
+  --cds-tag-background-gray: #e0e0e0;
+  --cds-tag-color-gray: #161616;
+  --cds-tag-background-purple: #e8daff;
+  --cds-tag-color-purple: #6929c4;
+  --cds-tag-background-teal: #9ef0f0;
+  --cds-tag-color-teal: #005d5d;
+  --cds-notification-background-error: #fff1f1;
+  --cds-notification-background-success: #defbe6;
+  --cds-notification-background-warning: #fcf4d6;
+  --cds-notification-background-info: #edf5ff;
+  --cds-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  --cds-layer-selected-01: #e0e0e0;
+  --cds-layer-selected-inverse: #161616;
+  --cds-border-inverse: #161616;
+  --cds-layer-active-01: #c6c6c6;
+}
+
+:where([data-carbon-theme="g10"]) {
+  color-scheme: light;
+  --cds-background: #f4f4f4;
+  --cds-background-hover: rgba(141,141,141,0.12);
+  --cds-background-active: rgba(141,141,141,0.5);
+  --cds-background-selected: rgba(141,141,141,0.2);
+  --cds-background-inverse: #393939;
+  --cds-background-brand: #0f62fe;
+  --cds-layer-01: #ffffff;
+  --cds-layer-hover-01: #e8e8e8;
+  --cds-layer-02: #f4f4f4;
+  --cds-layer-03: #ffffff;
+  --cds-layer-accent-01: #e0e0e0;
+  --cds-field-01: #ffffff;
+  --cds-field-02: #f4f4f4;
+  --cds-border-subtle-00: #c6c6c6;
+  --cds-border-subtle-01: #e0e0e0;
+  --cds-border-strong-01: #8d8d8d;
+  --cds-border-interactive: #0f62fe;
+  --cds-text-primary: #161616;
+  --cds-text-secondary: #525252;
+  --cds-text-placeholder: rgba(22,22,22,0.4);
+  --cds-text-helper: #6f6f6f;
+  --cds-text-on-color: #ffffff;
+  --cds-text-disabled: rgba(22,22,22,0.25);
+  --cds-text-error: #da1e28;
+  --cds-text-inverse: #ffffff;
+  --cds-link-primary: #0f62fe;
+  --cds-link-primary-hover: #0043ce;
+  --cds-link-visited: #8a3ffc;
+  --cds-icon-primary: #161616;
+  --cds-icon-secondary: #525252;
+  --cds-icon-on-color: #ffffff;
+  --cds-icon-disabled: rgba(22,22,22,0.25);
+  --cds-icon-inverse: #ffffff;
+  --cds-icon-interactive: #0f62fe;
+  --cds-text-on-color-disabled: #8d8d8d;
+  --cds-interactive: #0f62fe;
+  --cds-focus: #0f62fe;
+  --cds-focus-inset: #ffffff;
+  --cds-highlight: #d0e2ff;
+  --cds-support-error: #da1e28;
+  --cds-support-success: #24a148;
+  --cds-support-warning: #f1c21b;
+  --cds-support-info: #0043ce;
+  --cds-support-caution-major: #ff832b;
+  --cds-support-caution-minor: #f1c21b;
+  --cds-overlay: rgba(0,0,0,0.6);
+  --cds-skeleton-background: #e8e8e8;
+  --cds-skeleton-element: #c6c6c6;
+  --cds-toggle-off: #8d8d8d;
+  --cds-button-primary: #0f62fe;
+  --cds-button-primary-hover: #0050e6;
+  --cds-button-primary-active: #002d9c;
+  --cds-button-secondary: #393939;
+  --cds-button-secondary-hover: #474747;
+  --cds-button-tertiary: #0f62fe;
+  --cds-button-tertiary-hover: #0050e6;
+  --cds-button-danger-primary: #da1e28;
+  --cds-button-danger-hover: #b81921;
+  --cds-button-danger-secondary: #da1e28;
+  --cds-button-disabled: #c6c6c6;
+  --cds-button-separator: #e0e0e0;
+  --cds-tag-background-blue: #d0e2ff;
+  --cds-tag-color-blue: #0043ce;
+  --cds-tag-background-green: #a7f0ba;
+  --cds-tag-color-green: #0e6027;
+  --cds-tag-background-red: #ffd7d9;
+  --cds-tag-color-red: #a2191f;
+  --cds-tag-background-gray: #e0e0e0;
+  --cds-tag-color-gray: #161616;
+  --cds-tag-background-purple: #e8daff;
+  --cds-tag-color-purple: #6929c4;
+  --cds-tag-background-teal: #9ef0f0;
+  --cds-tag-color-teal: #005d5d;
+  --cds-notification-background-error: #fff1f1;
+  --cds-notification-background-success: #defbe6;
+  --cds-notification-background-warning: #fcf4d6;
+  --cds-notification-background-info: #edf5ff;
+  --cds-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  --cds-layer-selected-01: #e0e0e0;
+  --cds-layer-selected-inverse: #161616;
+  --cds-border-inverse: #161616;
+  --cds-layer-active-01: #c6c6c6;
+}
+
+:where(.dark),
+:where([data-carbon-theme="g100"]) {
+  color-scheme: dark;
+  --cds-background: #161616;
+  --cds-background-hover: rgba(141,141,141,0.16);
+  --cds-background-active: rgba(141,141,141,0.4);
+  --cds-background-selected: rgba(141,141,141,0.24);
+  --cds-background-inverse: #f4f4f4;
+  --cds-background-brand: #0f62fe;
+  --cds-layer-01: #262626;
+  --cds-layer-hover-01: #333333;
+  --cds-layer-02: #393939;
+  --cds-layer-03: #525252;
+  --cds-layer-accent-01: #393939;
+  --cds-field-01: #262626;
+  --cds-field-02: #393939;
+  --cds-border-subtle-00: #393939;
+  --cds-border-subtle-01: #525252;
+  --cds-border-strong-01: #6f6f6f;
+  --cds-border-interactive: #4589ff;
+  --cds-text-primary: #f4f4f4;
+  --cds-text-secondary: #c6c6c6;
+  --cds-text-placeholder: rgba(244,244,244,0.4);
+  --cds-text-helper: #a8a8a8;
+  --cds-text-on-color: #ffffff;
+  --cds-text-disabled: rgba(244,244,244,0.25);
+  --cds-text-error: #ff8389;
+  --cds-text-inverse: #161616;
+  --cds-link-primary: #78a9ff;
+  --cds-link-primary-hover: #a6c8ff;
+  --cds-link-visited: #be95ff;
+  --cds-icon-primary: #f4f4f4;
+  --cds-icon-secondary: #c6c6c6;
+  --cds-icon-on-color: #ffffff;
+  --cds-icon-disabled: rgba(244,244,244,0.25);
+  --cds-icon-inverse: #161616;
+  --cds-icon-interactive: #ffffff;
+  --cds-text-on-color-disabled: rgba(255,255,255,0.25);
+  --cds-interactive: #4589ff;
+  --cds-focus: #ffffff;
+  --cds-focus-inset: #161616;
+  --cds-highlight: #001d6c;
+  --cds-support-error: #fa4d56;
+  --cds-support-success: #42be65;
+  --cds-support-warning: #f1c21b;
+  --cds-support-info: #4589ff;
+  --cds-support-caution-major: #ff832b;
+  --cds-support-caution-minor: #f1c21b;
+  --cds-overlay: rgba(0,0,0,0.6);
+  --cds-skeleton-background: #292929;
+  --cds-skeleton-element: #393939;
+  --cds-toggle-off: #6f6f6f;
+  --cds-button-primary: #0f62fe;
+  --cds-button-primary-hover: #0050e6;
+  --cds-button-primary-active: #002d9c;
+  --cds-button-secondary: #6f6f6f;
+  --cds-button-secondary-hover: #5e5e5e;
+  --cds-button-tertiary: #ffffff;
+  --cds-button-tertiary-hover: #f4f4f4;
+  --cds-button-danger-primary: #da1e28;
+  --cds-button-danger-hover: #b81921;
+  --cds-button-danger-secondary: #fa4d56;
+  --cds-button-disabled: rgba(141,141,141,0.3);
+  --cds-button-separator: #161616;
+  --cds-tag-background-blue: #0043ce;
+  --cds-tag-color-blue: #d0e2ff;
+  --cds-tag-background-green: #0e6027;
+  --cds-tag-color-green: #a7f0ba;
+  --cds-tag-background-red: #a2191f;
+  --cds-tag-color-red: #ffd7d9;
+  --cds-tag-background-gray: #525252;
+  --cds-tag-color-gray: #f4f4f4;
+  --cds-tag-background-purple: #6929c4;
+  --cds-tag-color-purple: #e8daff;
+  --cds-tag-background-teal: #005d5d;
+  --cds-tag-color-teal: #9ef0f0;
+  --cds-notification-background-error: #262626;
+  --cds-notification-background-success: #262626;
+  --cds-notification-background-warning: #262626;
+  --cds-notification-background-info: #262626;
+  --cds-shadow: 0 2px 6px rgba(0,0,0,0.8);
+  --cds-layer-selected-01: #393939;
+  --cds-layer-selected-inverse: #f4f4f4;
+  --cds-border-inverse: #f4f4f4;
+  --cds-layer-active-01: #525252;
+}
+
+:where([data-carbon-theme="g90"]) {
+  color-scheme: dark;
+  --cds-background: #262626;
+  --cds-background-hover: rgba(141,141,141,0.16);
+  --cds-background-active: rgba(141,141,141,0.4);
+  --cds-background-selected: rgba(141,141,141,0.24);
+  --cds-background-inverse: #f4f4f4;
+  --cds-background-brand: #0f62fe;
+  --cds-layer-01: #393939;
+  --cds-layer-hover-01: #474747;
+  --cds-layer-02: #525252;
+  --cds-layer-03: #6f6f6f;
+  --cds-layer-accent-01: #525252;
+  --cds-field-01: #393939;
+  --cds-field-02: #525252;
+  --cds-border-subtle-00: #525252;
+  --cds-border-subtle-01: #6f6f6f;
+  --cds-border-strong-01: #8d8d8d;
+  --cds-border-interactive: #4589ff;
+  --cds-text-primary: #f4f4f4;
+  --cds-text-secondary: #c6c6c6;
+  --cds-text-placeholder: rgba(244,244,244,0.4);
+  --cds-text-helper: #c6c6c6;
+  --cds-text-on-color: #ffffff;
+  --cds-text-disabled: rgba(244,244,244,0.25);
+  --cds-text-error: #ffb3b8;
+  --cds-text-inverse: #161616;
+  --cds-link-primary: #78a9ff;
+  --cds-link-primary-hover: #a6c8ff;
+  --cds-link-visited: #be95ff;
+  --cds-icon-primary: #f4f4f4;
+  --cds-icon-secondary: #c6c6c6;
+  --cds-icon-on-color: #ffffff;
+  --cds-icon-disabled: rgba(244,244,244,0.25);
+  --cds-icon-inverse: #161616;
+  --cds-icon-interactive: #ffffff;
+  --cds-text-on-color-disabled: rgba(255,255,255,0.25);
+  --cds-interactive: #4589ff;
+  --cds-focus: #ffffff;
+  --cds-focus-inset: #161616;
+  --cds-highlight: #002d9c;
+  --cds-support-error: #ff8389;
+  --cds-support-success: #42be65;
+  --cds-support-warning: #f1c21b;
+  --cds-support-info: #4589ff;
+  --cds-support-caution-major: #ff832b;
+  --cds-support-caution-minor: #f1c21b;
+  --cds-overlay: rgba(0,0,0,0.6);
+  --cds-skeleton-background: #333333;
+  --cds-skeleton-element: #525252;
+  --cds-toggle-off: #8d8d8d;
+  --cds-button-primary: #0f62fe;
+  --cds-button-primary-hover: #0050e6;
+  --cds-button-primary-active: #002d9c;
+  --cds-button-secondary: #6f6f6f;
+  --cds-button-secondary-hover: #5e5e5e;
+  --cds-button-tertiary: #ffffff;
+  --cds-button-tertiary-hover: #f4f4f4;
+  --cds-button-danger-primary: #da1e28;
+  --cds-button-danger-hover: #b81921;
+  --cds-button-danger-secondary: #ff8389;
+  --cds-button-disabled: rgba(141,141,141,0.3);
+  --cds-button-separator: #161616;
+  --cds-tag-background-blue: #0043ce;
+  --cds-tag-color-blue: #d0e2ff;
+  --cds-tag-background-green: #0e6027;
+  --cds-tag-color-green: #a7f0ba;
+  --cds-tag-background-red: #a2191f;
+  --cds-tag-color-red: #ffd7d9;
+  --cds-tag-background-gray: #525252;
+  --cds-tag-color-gray: #f4f4f4;
+  --cds-tag-background-purple: #6929c4;
+  --cds-tag-color-purple: #e8daff;
+  --cds-tag-background-teal: #005d5d;
+  --cds-tag-color-teal: #9ef0f0;
+  --cds-notification-background-error: #393939;
+  --cds-notification-background-success: #393939;
+  --cds-notification-background-warning: #393939;
+  --cds-notification-background-info: #393939;
+  --cds-shadow: 0 2px 6px rgba(0,0,0,0.8);
+  --cds-layer-selected-01: #525252;
+  --cds-layer-selected-inverse: #f4f4f4;
+  --cds-border-inverse: #f4f4f4;
+  --cds-layer-active-01: #6f6f6f;
+}
+
+:where(:root),
+:where([data-carbon-theme="white"]),
+:where([data-carbon-theme="g10"]) {
+  /* shadcn semantic aliases -> Carbon tokens */
+  --background: var(--cds-background);
+  --foreground: var(--cds-text-primary);
+  --card: var(--cds-layer-01);
+  --card-foreground: var(--cds-text-primary);
+  --popover: var(--cds-layer-01);
+  --popover-foreground: var(--cds-text-primary);
+  --primary: var(--cds-button-primary);
+  --primary-foreground: var(--cds-text-on-color);
+  --secondary: var(--cds-button-secondary);
+  --secondary-foreground: var(--cds-text-on-color);
+  --muted: var(--cds-layer-01);
+  --muted-foreground: var(--cds-text-secondary);
+  --accent: var(--cds-layer-hover-01);
+  --accent-foreground: var(--cds-text-primary);
+  --destructive: var(--cds-button-danger-primary);
+  --destructive-foreground: var(--cds-text-on-color);
+  --border: var(--cds-border-subtle-00);
+  --input: var(--cds-border-strong-01);
+  --ring: var(--cds-focus);
+  --chart-1: #6929c4;
+  --chart-2: #1192e8;
+  --chart-3: #005d5d;
+  --chart-4: #9f1853;
+  --chart-5: #fa4d56;
+  --sidebar: var(--cds-layer-01);
+  --sidebar-background: var(--cds-layer-01);
+  --sidebar-foreground: var(--cds-text-secondary);
+  --sidebar-primary: var(--cds-interactive);
+  --sidebar-primary-foreground: var(--cds-text-on-color);
+  --sidebar-accent: var(--cds-layer-selected-01);
+  --sidebar-accent-foreground: var(--cds-text-primary);
+  --sidebar-border: var(--cds-border-subtle-01);
+  --sidebar-ring: var(--cds-focus);
+}
+
+:where(.dark),
+:where([data-carbon-theme="g90"]),
+:where([data-carbon-theme="g100"]) {
+  /* shadcn semantic aliases -> Carbon tokens */
+  --background: var(--cds-background);
+  --foreground: var(--cds-text-primary);
+  --card: var(--cds-layer-01);
+  --card-foreground: var(--cds-text-primary);
+  --popover: var(--cds-layer-01);
+  --popover-foreground: var(--cds-text-primary);
+  --primary: var(--cds-button-primary);
+  --primary-foreground: var(--cds-text-on-color);
+  --secondary: var(--cds-button-secondary);
+  --secondary-foreground: var(--cds-text-on-color);
+  --muted: var(--cds-layer-01);
+  --muted-foreground: var(--cds-text-secondary);
+  --accent: var(--cds-layer-hover-01);
+  --accent-foreground: var(--cds-text-primary);
+  --destructive: var(--cds-button-danger-primary);
+  --destructive-foreground: var(--cds-text-on-color);
+  --border: var(--cds-border-subtle-00);
+  --input: var(--cds-border-strong-01);
+  --ring: var(--cds-focus);
+  --chart-1: #8a3ffc;
+  --chart-2: #33b1ff;
+  --chart-3: #007d79;
+  --chart-4: #ff7eb6;
+  --chart-5: #fa4d56;
+  --sidebar: var(--cds-layer-01);
+  --sidebar-background: var(--cds-layer-01);
+  --sidebar-foreground: var(--cds-text-secondary);
+  --sidebar-primary: var(--cds-interactive);
+  --sidebar-primary-foreground: var(--cds-text-on-color);
+  --sidebar-accent: var(--cds-layer-selected-01);
+  --sidebar-accent-foreground: var(--cds-text-primary);
+  --sidebar-border: var(--cds-border-subtle-01);
+  --sidebar-ring: var(--cds-focus);
+}
+
+:where(:root) {
+  /* Carbon is square: radius-00 everywhere except tags/toggles (pill) and round controls. */
+  --radius: 0px;
+
+  /* Spacing scale (spacing-01 … spacing-13) */
+  --cds-spacing-01: 0.125rem;
+  --cds-spacing-02: 0.25rem;
+  --cds-spacing-03: 0.5rem;
+  --cds-spacing-04: 0.75rem;
+  --cds-spacing-05: 1rem;
+  --cds-spacing-06: 1.5rem;
+  --cds-spacing-07: 2rem;
+  --cds-spacing-08: 2.5rem;
+  --cds-spacing-09: 3rem;
+  --cds-spacing-10: 4rem;
+  --cds-spacing-11: 5rem;
+  --cds-spacing-12: 6rem;
+  --cds-spacing-13: 10rem;
+
+  /* Control heights */
+  --cds-size-xsmall: 1.5rem;
+  --cds-size-small: 2rem;
+  --cds-size-medium: 2.5rem;
+  --cds-size-large: 3rem;
+  --cds-size-xlarge: 4rem;
+  --cds-size-2xlarge: 5rem;
+
+  /* Motion */
+  --cds-duration-fast-01: 70ms;
+  --cds-duration-fast-02: 110ms;
+  --cds-duration-moderate-01: 150ms;
+  --cds-duration-moderate-02: 240ms;
+  --cds-duration-slow-01: 400ms;
+  --cds-duration-slow-02: 700ms;
+  --cds-ease-standard: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --cds-ease-entrance: cubic-bezier(0, 0, 0.38, 0.9);
+  --cds-ease-exit: cubic-bezier(0.2, 0, 1, 0.9);
+}
+
+/* 2. Tailwind mapping and utilities --------------------------------------- */
+
+@theme inline {
+  --font-sans: var(--font-ibm-plex-sans, "IBM Plex Sans"), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono, "IBM Plex Mono"), Menlo, "DejaVu Sans Mono", Courier, monospace;
+
+  /* Tailwind radius scale collapses to Carbon's square corners. */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  /* Explicit Carbon radii for the few rounded parts. */
+  --radius-cds-02: 0.125rem;
+  --radius-cds-04: 0.25rem;
+  --radius-cds-16: 1rem;
+
+  --shadow-cds: var(--cds-shadow);
+  --ease-cds-standard: var(--cds-ease-standard);
+  --ease-cds-entrance: var(--cds-ease-entrance);
+  --ease-cds-exit: var(--cds-ease-exit);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Carbon tokens as utilities: bg-cds-layer-01, text-cds-text-secondary, border-cds-border-strong-01 … */
+  --color-cds-background: var(--cds-background);
+  --color-cds-background-hover: var(--cds-background-hover);
+  --color-cds-background-active: var(--cds-background-active);
+  --color-cds-background-selected: var(--cds-background-selected);
+  --color-cds-background-inverse: var(--cds-background-inverse);
+  --color-cds-background-brand: var(--cds-background-brand);
+  --color-cds-layer-01: var(--cds-layer-01);
+  --color-cds-layer-hover-01: var(--cds-layer-hover-01);
+  --color-cds-layer-02: var(--cds-layer-02);
+  --color-cds-layer-03: var(--cds-layer-03);
+  --color-cds-layer-accent-01: var(--cds-layer-accent-01);
+  --color-cds-field-01: var(--cds-field-01);
+  --color-cds-field-02: var(--cds-field-02);
+  --color-cds-border-subtle-00: var(--cds-border-subtle-00);
+  --color-cds-border-subtle-01: var(--cds-border-subtle-01);
+  --color-cds-border-strong-01: var(--cds-border-strong-01);
+  --color-cds-border-interactive: var(--cds-border-interactive);
+  --color-cds-text-primary: var(--cds-text-primary);
+  --color-cds-text-secondary: var(--cds-text-secondary);
+  --color-cds-text-placeholder: var(--cds-text-placeholder);
+  --color-cds-text-helper: var(--cds-text-helper);
+  --color-cds-text-on-color: var(--cds-text-on-color);
+  --color-cds-text-disabled: var(--cds-text-disabled);
+  --color-cds-text-error: var(--cds-text-error);
+  --color-cds-text-inverse: var(--cds-text-inverse);
+  --color-cds-link-primary: var(--cds-link-primary);
+  --color-cds-link-primary-hover: var(--cds-link-primary-hover);
+  --color-cds-link-visited: var(--cds-link-visited);
+  --color-cds-icon-primary: var(--cds-icon-primary);
+  --color-cds-icon-secondary: var(--cds-icon-secondary);
+  --color-cds-icon-on-color: var(--cds-icon-on-color);
+  --color-cds-icon-disabled: var(--cds-icon-disabled);
+  --color-cds-icon-inverse: var(--cds-icon-inverse);
+  --color-cds-icon-interactive: var(--cds-icon-interactive);
+  --color-cds-text-on-color-disabled: var(--cds-text-on-color-disabled);
+  --color-cds-interactive: var(--cds-interactive);
+  --color-cds-focus: var(--cds-focus);
+  --color-cds-focus-inset: var(--cds-focus-inset);
+  --color-cds-highlight: var(--cds-highlight);
+  --color-cds-support-error: var(--cds-support-error);
+  --color-cds-support-success: var(--cds-support-success);
+  --color-cds-support-warning: var(--cds-support-warning);
+  --color-cds-support-info: var(--cds-support-info);
+  --color-cds-support-caution-major: var(--cds-support-caution-major);
+  --color-cds-support-caution-minor: var(--cds-support-caution-minor);
+  --color-cds-overlay: var(--cds-overlay);
+  --color-cds-skeleton-background: var(--cds-skeleton-background);
+  --color-cds-skeleton-element: var(--cds-skeleton-element);
+  --color-cds-toggle-off: var(--cds-toggle-off);
+  --color-cds-button-primary: var(--cds-button-primary);
+  --color-cds-button-primary-hover: var(--cds-button-primary-hover);
+  --color-cds-button-primary-active: var(--cds-button-primary-active);
+  --color-cds-button-secondary: var(--cds-button-secondary);
+  --color-cds-button-secondary-hover: var(--cds-button-secondary-hover);
+  --color-cds-button-tertiary: var(--cds-button-tertiary);
+  --color-cds-button-tertiary-hover: var(--cds-button-tertiary-hover);
+  --color-cds-button-danger-primary: var(--cds-button-danger-primary);
+  --color-cds-button-danger-hover: var(--cds-button-danger-hover);
+  --color-cds-button-danger-secondary: var(--cds-button-danger-secondary);
+  --color-cds-button-disabled: var(--cds-button-disabled);
+  --color-cds-button-separator: var(--cds-button-separator);
+  --color-cds-tag-background-blue: var(--cds-tag-background-blue);
+  --color-cds-tag-color-blue: var(--cds-tag-color-blue);
+  --color-cds-tag-background-green: var(--cds-tag-background-green);
+  --color-cds-tag-color-green: var(--cds-tag-color-green);
+  --color-cds-tag-background-red: var(--cds-tag-background-red);
+  --color-cds-tag-color-red: var(--cds-tag-color-red);
+  --color-cds-tag-background-gray: var(--cds-tag-background-gray);
+  --color-cds-tag-color-gray: var(--cds-tag-color-gray);
+  --color-cds-tag-background-purple: var(--cds-tag-background-purple);
+  --color-cds-tag-color-purple: var(--cds-tag-color-purple);
+  --color-cds-tag-background-teal: var(--cds-tag-background-teal);
+  --color-cds-tag-color-teal: var(--cds-tag-color-teal);
+  --color-cds-notification-background-error: var(--cds-notification-background-error);
+  --color-cds-notification-background-success: var(--cds-notification-background-success);
+  --color-cds-notification-background-warning: var(--cds-notification-background-warning);
+  --color-cds-notification-background-info: var(--cds-notification-background-info);
+  --color-cds-layer-selected-01: var(--cds-layer-selected-01);
+  --color-cds-layer-selected-inverse: var(--cds-layer-selected-inverse);
+  --color-cds-border-inverse: var(--cds-border-inverse);
+  --color-cds-layer-active-01: var(--cds-layer-active-01);
+}
+
+/* Carbon type styles (productive set). */
+@utility type-heading-07 { font-size: 3.375rem; line-height: 1.199; font-weight: 300; letter-spacing: 0; }
+@utility type-heading-06 { font-size: 2.625rem; line-height: 1.199; font-weight: 300; letter-spacing: 0; }
+@utility type-heading-05 { font-size: 2rem; line-height: 1.25; font-weight: 400; letter-spacing: 0; }
+@utility type-heading-04 { font-size: 1.75rem; line-height: 1.28572; font-weight: 400; letter-spacing: 0; }
+@utility type-heading-03 { font-size: 1.25rem; line-height: 1.4; font-weight: 400; letter-spacing: 0; }
+@utility type-heading-02 { font-size: 1rem; line-height: 1.5; font-weight: 600; letter-spacing: 0; }
+@utility type-heading-01 { font-size: 0.875rem; line-height: 1.42857; font-weight: 600; letter-spacing: 0.16px; }
+@utility type-heading-compact-02 { font-size: 1rem; line-height: 1.375; font-weight: 600; letter-spacing: 0; }
+@utility type-heading-compact-01 { font-size: 0.875rem; line-height: 1.28572; font-weight: 600; letter-spacing: 0.16px; }
+@utility type-body-02 { font-size: 1rem; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+@utility type-body-01 { font-size: 0.875rem; line-height: 1.42857; font-weight: 400; letter-spacing: 0.16px; }
+@utility type-body-compact-02 { font-size: 1rem; line-height: 1.375; font-weight: 400; letter-spacing: 0; }
+@utility type-body-compact-01 { font-size: 0.875rem; line-height: 1.28572; font-weight: 400; letter-spacing: 0.16px; }
+@utility type-label-01 { font-size: 0.75rem; line-height: 1.33333; font-weight: 400; letter-spacing: 0.32px; }
+@utility type-helper-text-01 { font-size: 0.75rem; line-height: 1.33333; font-weight: 400; letter-spacing: 0.32px; }
+@utility type-code-01 { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.33333; font-weight: 400; letter-spacing: 0.32px; }
+@utility type-code-02 { font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.42857; font-weight: 400; letter-spacing: 0.32px; }
+
+/* Carbon focus treatments. */
+@utility focus-cds {
+  outline: 2px solid var(--cds-focus);
+  outline-offset: -2px;
+}
+@utility focus-cds-inset {
+  border-color: var(--cds-focus);
+  box-shadow: inset 0 0 0 1px var(--cds-focus), inset 0 0 0 2px var(--cds-focus-inset);
+}
+
+/* 3. Chart palette -------------------------------------------------------- */
+
+/*
+ * Dashboard widget palette (M4). Categorical slots are the dataviz skill's
+ * reference palette, validated against this app's chart surfaces with
+ * scripts/validate_palette.js (light: #ffffff and #f4f4f4; dark: #262626 and
+ * #161616): every hard gate passes; light slots 3-5 sit below 3:1 contrast, so
+ * every chart ships a table view (relief rule). Carbon's --chart-1..5 failed
+ * the chroma floor (teal) and, in dark, the lightness band and normal-vision
+ * floor, so they are not used here.
+ *
+ * Order is fixed and is the CVD-safety mechanism: assign slots in order, never
+ * cycle; a 9th series folds into "Other" (slot 8).
+ */
+.dash-viz {
+  --viz-1: #2a78d6; /* blue */
+  --viz-2: #eb6834; /* orange */
+  --viz-3: #1baf7a; /* aqua */
+  --viz-4: #eda100; /* yellow */
+  --viz-5: #e87ba4; /* magenta */
+  --viz-6: #008300; /* green */
+  --viz-7: #6250d6; /* violet */
+  --viz-8: #e34948; /* red */
+  /* Diverging poles (polarity, e.g. returns above / below zero): blue <-> red, never status colours. */
+  --viz-pos: #2a78d6;
+  --viz-neg: #e34948;
+  /* Recessive chrome: hairline grid and axes one step off the surface. */
+  --viz-grid: var(--cds-border-subtle-01);
+  --viz-axis: var(--cds-border-strong-01);
+  --viz-surface: var(--cds-layer-01);
+  --viz-muted-opacity: 0.35;
+  /* Waterfall totals: neutral, so the change bars carry the polarity. */
+  --viz-total: #8d8d8d;
+  /*
+   * Sequential (magnitude, heatmaps): one hue, blue, light -> dark (reference
+   * ramp steps 100, 200, 300, 400, 500, 600, 700). Step 1 = near zero and may
+   * recede toward the surface; the cell ink flips to white from step 4.
+   */
+  --viz-seq-1: #cde2fb;
+  --viz-seq-2: #9ec5f4;
+  --viz-seq-3: #6da7ec;
+  --viz-seq-4: #3987e5;
+  --viz-seq-5: #256abf;
+  --viz-seq-6: #184f95;
+  --viz-seq-7: #0d366b;
+  --viz-seq-ink-light: #0b0b0b;
+  --viz-seq-ink-dark: #ffffff;
+  /* Diverging: blue (positive) <-> red (negative) arms, 4 steps each, gray midpoint. */
+  --viz-div-mid: #f0efec;
+  --viz-div-pos-1: #b7d3f6;
+  --viz-div-pos-2: #6da7ec;
+  --viz-div-pos-3: #2a78d6;
+  --viz-div-pos-4: #1c5cab;
+  --viz-div-neg-1: #f6c7c6;
+  --viz-div-neg-2: #ee8f8e;
+  --viz-div-neg-3: #e34948;
+  --viz-div-neg-4: #b8302f;
+  /* Status (reserved; always shipped with an icon + label, never colour alone). */
+  --viz-status-good: #0ca30c;
+  --viz-status-warning: #fab219;
+  --viz-status-serious: #ec835a;
+  --viz-status-critical: #d03b3b;
+}
+
+.dark .dash-viz,
+.dash-viz.dark,
+[data-carbon-theme="g90"] .dash-viz,
+[data-carbon-theme="g100"] .dash-viz {
+  --viz-1: #3987e5;
+  --viz-2: #d95926;
+  --viz-3: #199e70;
+  --viz-4: #c98500;
+  --viz-5: #d55181;
+  --viz-6: #008300;
+  --viz-7: #9085e9;
+  --viz-8: #e66767;
+  --viz-pos: #3987e5;
+  --viz-neg: #e66767;
+  --viz-muted-opacity: 0.4;
+  --viz-total: #8d8d8d;
+  /* Dark: near zero recedes toward the dark surface, magnitude gets lighter. */
+  --viz-seq-1: #104281;
+  --viz-seq-2: #184f95;
+  --viz-seq-3: #256abf;
+  --viz-seq-4: #3987e5;
+  --viz-seq-5: #6da7ec;
+  --viz-seq-6: #9ec5f4;
+  --viz-seq-7: #cde2fb;
+  --viz-seq-ink-light: #ffffff;
+  --viz-seq-ink-dark: #0b0b0b;
+  --viz-div-mid: #383835;
+  --viz-div-pos-1: #184f95;
+  --viz-div-pos-2: #256abf;
+  --viz-div-pos-3: #3987e5;
+  --viz-div-pos-4: #86b6ef;
+  --viz-div-neg-1: #6e2524;
+  --viz-div-neg-2: #a73332;
+  --viz-div-neg-3: #e66767;
+  --viz-div-neg-4: #f2a5a4;
+}
+
+/* Heatmap cells and treemap tiles keep a 2px surface gap. */
+.dash-viz .viz-cell {
+  transition: opacity 120ms ease;
+}
+.dash-viz .viz-cell:hover,
+.dash-viz .viz-cell:focus-visible {
+  outline: 2px solid var(--cds-focus);
+  outline-offset: -2px;
+}
+
+/* Refetch keeps the frame: the previous render stays, dimmed, while data reloads. */
+.dash-viz[data-refetching="true"] .recharts-wrapper {
+  opacity: 0.55;
+  transition: opacity 120ms ease;
+}
+
+/* Axis text wears text tokens, never series colours. */
+.dash-viz .recharts-cartesian-axis-tick text {
+  fill: var(--cds-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.dash-viz .recharts-cartesian-axis-line {
+  stroke: var(--viz-axis);
+}
+.dash-viz .recharts-cartesian-grid line {
+  stroke: var(--viz-grid);
+}
+.dash-viz .recharts-surface,
+.dash-viz .recharts-layer,
+.dash-viz .recharts-sector {
+  outline: none;
+}

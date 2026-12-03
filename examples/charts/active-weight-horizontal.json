@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "kind": "cartesian",
+  "id": "active-weight-horizontal",
+  "title": "Active weight",
+  "caption": "Average vs benchmark: +0.42%",
+  "layout": { "height": 280, "orientation": "horizontal", "margin": { "left": 96 } },
+  "data": [
+    { "name": "Momentum", "value": 0.41, "category": "Style", "color": "#4472C4" },
+    { "name": "Value", "value": -0.22, "category": "Style", "color": "#ED7D31" },
+    { "name": "Size", "value": 0.13, "category": "Style", "color": "#A5A5A5" },
+    { "name": "Energy", "value": 1.05, "category": "Industry", "color": "#FFC000" }
+  ],
+  "axes": [
+    { "id": "x", "position": "bottom", "scale": "linear", "domain": [-2, 5], "tick": { "format": { "type": "percent" } } },
+    { "id": "y", "position": "left", "scale": "band", "dataKey": "name" }
+  ],
+  "series": [
+    { "mark": "bar", "dataKey": "value", "label": "Active weight", "color": { "field": "color" }, "radius": [0, 4, 4, 0],
+      "format": { "type": "percent", "signed": true } }
+  ],
+  "references": [ { "mark": "line", "axis": "x", "value": 0 } ],
+  "tooltip": { "groupBy": "category" },
+  "legend": { "show": false },
+  "interactions": {
+    "select": { "enabled": true, "mode": "single", "field": "name" },
+    "drilldown": { "paramKey": "group_name" }
+  }
+}

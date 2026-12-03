@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "kind": "cartesian",
+  "id": "group-attribution-total",
+  "layout": { "height": 350 },
+  "data": [
+    { "name": "Equity", "value": 2.1 },
+    { "name": "Fixed Income", "value": -0.4 },
+    { "name": "Alternatives", "value": 0.9 },
+    { "name": "Cash", "value": 0.05 }
+  ],
+  "axes": [
+    { "id": "x", "position": "bottom", "scale": "band", "dataKey": "name", "label": "Group Name" },
+    { "id": "y", "position": "left", "scale": "linear", "label": "Attribution - Model Base", "domain": [-1, 5],
+      "tick": { "format": { "type": "percent", "decimals": 1 } } }
+  ],
+  "series": [
+    { "mark": "bar", "dataKey": "value", "radius": [6, 6, 0, 0],
+      "color": { "rule": "sign", "positive": { "token": "positive" }, "negative": { "token": "negative" } },
+      "labels": { "show": true, "position": "top", "format": { "type": "percent", "signed": true } } }
+  ],
+  "references": [ { "mark": "line", "axis": "y", "value": 0 } ],
+  "legend": { "show": false },
+  "interactions": { "select": { "enabled": true, "mode": "single", "field": "name" } }
+}

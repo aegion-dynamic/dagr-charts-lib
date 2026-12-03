@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Numbers",
+          "Charts",
+          "Tables",
+          "Filters",
+          "Text",
+          "Layout"
+        ]
+      }
+    },
+    "widgets": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "pattern": "^[a-z][A-Za-z.]*@\\d+$"
+          },
+          "family": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "Numbers",
+              "Charts",
+              "Tables",
+              "Filters",
+              "Text",
+              "Layout"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "component": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "chartKind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "cartesian",
+                  "polar",
+                  "hierarchy",
+                  "flow",
+                  "funnel",
+                  "table",
+                  "process",
+                  "events"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "palette": {
+            "type": "boolean"
+          },
+          "defaultSize": {
+            "type": "object",
+            "properties": {
+              "w": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "h": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "w",
+              "h"
+            ],
+            "additionalProperties": false
+          },
+          "usesData": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "raw": {
+            "type": "object",
+            "properties": {
+              "orderBy": {
+                "type": "object",
+                "properties": {
+                  "channel": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                  },
+                  "dir": {
+                    "type": "string",
+                    "enum": [
+                      "asc",
+                      "desc"
+                    ]
+                  }
+                },
+                "required": [
+                  "channel",
+                  "dir"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "filter": {
+            "type": "object",
+            "properties": {
+              "paramType": {
+                "type": "string",
+                "enum": [
+                  "string",
+                  "dateRange"
+                ]
+              },
+              "multi": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "paramType"
+            ],
+            "additionalProperties": false
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "dimension",
+                    "measure"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "roles": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "time",
+                      "dimension",
+                      "measure",
+                      "id"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "label",
+                "kind",
+                "required",
+                "roles"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "select",
+                    "boolean",
+                    "number",
+                    "text"
+                  ]
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "label",
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "defaults": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "validation": {
+            "type": "object",
+            "properties": {
+              "filter": {
+                "type": "boolean"
+              },
+              "needsData": {
+                "type": "boolean"
+              },
+              "ratio": {
+                "type": "boolean"
+              },
+              "encodingRoles": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                },
+                "additionalProperties": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "time",
+                      "dimension",
+                      "measure",
+                      "id"
+                    ]
+                  }
+                }
+              },
+              "requiredEncoding": {
+                "type": "array",
+                "items": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type",
+          "family",
+          "label",
+          "group",
+          "description",
+          "component",
+          "chartKind",
+          "palette",
+          "validation"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "groups",
+    "widgets"
+  ],
+  "additionalProperties": false,
+  "$id": "https://dagr.dev/schemas/widget-catalogue/1.0.json",
+  "title": "DAGR dashboard widget catalogue"
+}

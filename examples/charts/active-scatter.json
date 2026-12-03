@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "kind": "cartesian",
+  "id": "active-scatter",
+  "title": "Active weight vs active return",
+  "layout": { "height": 320 },
+  "data": [
+    { "name": "Momentum", "activeWeight": 1.2, "activeReturn": 0.8, "mv": 420 },
+    { "name": "Value", "activeWeight": -0.7, "activeReturn": -0.3, "mv": 210 },
+    { "name": "Quality", "activeWeight": 0.4, "activeReturn": -0.1, "mv": 150 }
+  ],
+  "axes": [
+    { "id": "x", "position": "bottom", "scale": "linear", "dataKey": "activeWeight", "label": "Active weight",
+      "tick": { "format": { "type": "percent" } } },
+    { "id": "y", "position": "left", "scale": "linear", "dataKey": "activeReturn", "label": "Active return",
+      "tick": { "format": { "type": "percent" } } }
+  ],
+  "series": [
+    { "mark": "scatter", "dataKey": "activeReturn", "nameKey": "name", "label": "Assets",
+      "color": { "rule": "sign", "positive": { "token": "positive" }, "negative": { "token": "negative" } },
+      "z": { "dataKey": "mv", "range": [40, 400], "label": "Market value" } }
+  ],
+  "references": [
+    { "mark": "line", "axis": "x", "value": 0, "color": { "token": "axis" } },
+    { "mark": "line", "axis": "y", "value": 0, "color": { "token": "axis" } }
+  ],
+  "legend": { "show": false }
+}

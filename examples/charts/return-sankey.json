@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "kind": "flow",
+  "id": "return-sankey",
+  "dataMode": "graph",
+  "data": {
+    "nodes": [ { "id": "total", "name": "Active return" }, { "id": "alloc", "name": "Allocation" }, { "id": "sel", "name": "Selection" }, { "id": "eq", "name": "Equity" } ],
+    "links": [ { "source": "total", "target": "alloc", "value": 12 }, { "source": "total", "target": "sel", "value": 8 }, { "source": "sel", "target": "eq", "value": 8 } ]
+  },
+  "flow": { "mark": "sankey", "nodeWidth": 12, "nodePadding": 24, "linkColor": { "token": "muted" }, "linkOpacity": 0.4 }
+}

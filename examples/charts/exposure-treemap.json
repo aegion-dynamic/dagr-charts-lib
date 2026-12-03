@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "kind": "hierarchy",
+  "id": "exposure-treemap",
+  "dataMode": "tree",
+  "data": { "name": "Portfolio", "children": [
+    { "name": "Equity", "children": [ { "name": "US", "value": 30, "active": 0.4 }, { "name": "Intl", "value": 25, "active": -0.2 } ] },
+    { "name": "Fixed Income", "value": 35, "active": -0.1 },
+    { "name": "Cash", "value": 10, "active": 0 }
+  ] },
+  "hierarchy": { "mark": "treemap", "maxDepth": 2,
+    "color": { "scale": "diverging", "field": "active", "domain": [-1, 0, 1] },
+    "labels": { "show": true, "format": { "type": "percent", "decimals": 0 } } }
+}

@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "kind": "cartesian",
+  "id": "group-monthly-returns",
+  "layout": { "height": 200 },
+  "data": [
+    { "month": "2025-07", "portfolioReturn": 1.2, "benchmarkReturn": 0.9, "activeReturn": 0.3 },
+    { "month": "2025-08", "portfolioReturn": -0.8, "benchmarkReturn": -0.5, "activeReturn": -0.3 },
+    { "month": "2025-09", "portfolioReturn": 2.4, "benchmarkReturn": 1.9, "activeReturn": 0.5 }
+  ],
+  "axes": [
+    { "id": "x", "position": "bottom", "scale": "band", "dataKey": "month",
+      "tick": { "format": { "type": "date", "dateFormat": "MMM yy" } } },
+    { "id": "y", "position": "left", "scale": "linear", "domain": [-2, 5], "tick": { "format": { "type": "percent", "decimals": 0 } } }
+  ],
+  "series": [
+    { "mark": "bar", "dataKey": "portfolioReturn", "label": "Portfolio Return", "color": { "token": "portfolio" } },
+    { "mark": "bar", "dataKey": "benchmarkReturn", "label": "Benchmark Return", "color": { "token": "benchmark" } },
+    { "mark": "bar", "dataKey": "activeReturn", "label": "Active Return", "color": { "token": "active" } }
+  ],
+  "references": [ { "mark": "line", "axis": "y", "value": 0, "color": { "token": "axis" } } ],
+  "tooltip": { "format": { "type": "percent", "signed": true } },
+  "legend": { "show": true }
+}

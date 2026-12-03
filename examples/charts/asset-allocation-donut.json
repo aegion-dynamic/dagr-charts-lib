@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "kind": "polar",
+  "id": "asset-allocation-donut",
+  "title": "Asset allocation",
+  "layout": { "height": 260 },
+  "data": [
+    { "name": "Equity", "value": 55 },
+    { "name": "Fixed Income", "value": 35 },
+    { "name": "Cash", "value": 10 }
+  ],
+  "polar": { "innerRadius": "45%", "outerRadius": "80%" },
+  "series": [
+    { "id": "alloc", "mark": "pie", "dataKey": "value", "nameKey": "name", "padAngle": 2,
+      "labels": { "show": true, "position": "outside", "format": { "type": "percent", "decimals": 0 }, "line": true } }
+  ],
+  "annotations": [ { "text": "100%", "at": { "layout": "center" } } ],
+  "legend": { "show": true, "position": "right" }
+}

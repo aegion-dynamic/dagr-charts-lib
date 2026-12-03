@@ -1,0 +1,27 @@
+{
+  "$schema": "https://dagr.dev/schemas/chart-spec/1.0.json",
+  "version": "1.0.0",
+  "kind": "cartesian",
+  "id": "daily-market-value",
+  "title": "Daily market value",
+  "caption": "Year(Date) Month(Date) Day of Month(Date)",
+  "layout": { "height": 300 },
+  "data": [
+    { "date": "2025-10-01", "value": 287412 },
+    { "date": "2025-10-02", "value": 289104 },
+    { "date": "2025-10-03", "value": 284977 },
+    { "date": "2025-10-06", "value": 291530 },
+    { "date": "2025-10-07", "value": 296018 }
+  ],
+  "axes": [
+    { "id": "x", "position": "bottom", "scale": "band", "dataKey": "date",
+      "tick": { "format": { "type": "date", "dateFormat": "d MMM" }, "interval": "preserveStartEnd" } },
+    { "id": "y", "position": "left", "scale": "linear", "label": "Market Value", "domain": [260000, 330000],
+      "tick": { "format": { "type": "number", "scale": 0.001, "decimals": 0, "suffix": "k" } } }
+  ],
+  "series": [
+    { "id": "mv", "mark": "line", "dataKey": "value", "label": "Selected Market Value",
+      "color": { "palette": 4 }, "strokeWidth": 2, "format": { "type": "number", "decimals": 0 } }
+  ],
+  "legend": { "show": false }
+}

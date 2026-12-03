@@ -1,0 +1,45 @@
+{
+  "$schema": "https://dagr.dev/schemas/chart-spec/1.0.json",
+  "version": "1.1.0",
+  "id": "article-pipeline",
+  "kind": "process",
+  "title": "Article pipeline",
+  "caption": "Hover a stage to see the articles in it.",
+  "data": [
+    { "article_id": "ART-1000", "title": "Port expansion update", "stage": "Draft", "who": "N. Al Harthy · 0d in stage" },
+    { "article_id": "ART-1001", "title": "Desalination explainer", "stage": "Draft", "who": "S. Menon · 7d in stage" },
+    { "article_id": "ART-1013", "title": "Road safety interview", "stage": "Edit", "who": "R. Kapoor · 3d in stage" },
+    { "article_id": "ART-1014", "title": "Solar tender analysis", "stage": "Edit", "who": "L. Haddad · 10d in stage" },
+    { "article_id": "ART-1026", "title": "Cement prices update", "stage": "Legal review", "who": "M. Al Balushi · 6d in stage" },
+    { "article_id": "ART-1027", "title": "Rail link explainer", "stage": "Legal review", "who": "J. Ortega · 2d in stage" },
+    { "article_id": "ART-1028", "title": "Fisheries interview", "stage": "Legal review", "who": "N. Al Harthy · 9d in stage" },
+    { "article_id": "ART-1039", "title": "Tourism visas analysis", "stage": "Scheduled", "who": "S. Menon · 5d in stage" },
+    { "article_id": "ART-1052", "title": "Water tariffs update", "stage": "Published", "who": "R. Kapoor · 1d in stage" },
+    { "article_id": "ART-1053", "title": "Logistics hub explainer", "stage": "Published", "who": "L. Haddad · 8d in stage" },
+    { "article_id": "ART-1065", "title": "Port expansion interview", "stage": "Rejected", "who": "M. Al Balushi · 4d in stage" }
+  ],
+  "process": {
+    "stageKey": "stage",
+    "itemKey": "title",
+    "detailKey": "who",
+    "stages": [
+      "Draft",
+      "Edit",
+      "Legal review",
+      "Scheduled",
+      { "id": "Published", "tone": "good" },
+      { "id": "Rejected", "column": 4, "tone": "critical" }
+    ],
+    "transitions": [
+      { "from": "Draft", "to": "Edit" },
+      { "from": "Edit", "to": "Legal review" },
+      { "from": "Legal review", "to": "Scheduled" },
+      { "from": "Scheduled", "to": "Published" },
+      { "from": "Legal review", "to": "Rejected" },
+      { "from": "Edit", "to": "Scheduled", "label": "no legal" },
+      { "from": "Legal review", "to": "Edit", "label": "changes" }
+    ],
+    "maxItems": 25
+  },
+  "interactions": { "select": { "enabled": true, "mode": "single", "field": "stage" } }
+}

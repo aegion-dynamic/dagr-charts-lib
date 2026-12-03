@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "kind": "table",
+  "id": "group-attribution-table",
+  "title": "Attribution by group",
+  "data": [
+    { "group_name": "Equity", "active_weight": 0.021, "attribution_total": 0.0041 },
+    { "group_name": "Fixed Income", "active_weight": -0.018, "attribution_total": -0.0012 },
+    { "group_name": "Cash", "active_weight": -0.003, "attribution_total": 0.0001 }
+  ],
+  "table": {
+    "rowKey": "group_name",
+    "columns": [
+      { "key": "group_name", "label": "Group", "align": "left", "width": 180, "sticky": true },
+      { "key": "active_weight", "label": "Active wt", "align": "right",
+        "format": { "type": "percent", "basis": "fraction", "signed": true }, "color": { "rule": "sign", "positive": { "token": "positive" }, "negative": { "token": "negative" } } },
+      { "key": "attribution_total", "label": "Attribution", "align": "right",
+        "format": { "type": "bps", "basis": "fraction", "signed": true }, "bar": { "show": true, "domain": [-0.005, 0.005] } }
+    ],
+    "sort": { "key": "attribution_total", "dir": "desc" },
+    "sortable": true,
+    "density": "compact",
+    "stripe": true,
+    "totals": { "show": true, "label": "Total", "columns": { "active_weight": "sum", "attribution_total": "sum" } }
+  },
+  "interactions": { "select": { "enabled": true, "mode": "single", "field": "group_name" } }
+}

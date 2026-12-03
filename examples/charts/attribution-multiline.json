@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "kind": "cartesian",
+  "id": "attribution-multiline",
+  "layout": { "height": 260 },
+  "data": [
+    { "month": "2025-07", "allocation": 0.12, "selection": -0.03, "currency": 0.05, "marketTiming": 0.01, "attributionModelBase": 0.4 },
+    { "month": "2025-08", "allocation": 0.2, "selection": 0.11, "currency": -0.04, "marketTiming": 0.02, "attributionModelBase": 0.55 },
+    { "month": "2025-09", "allocation": -0.06, "selection": 0.18, "currency": 0.02, "marketTiming": -0.01, "attributionModelBase": 0.31 }
+  ],
+  "axes": [
+    { "id": "x", "position": "bottom", "scale": "band", "dataKey": "month", "tick": { "format": { "type": "date", "dateFormat": "MMM yy" } } },
+    { "id": "y", "position": "left", "scale": "linear", "label": "% return", "tick": { "format": { "type": "percent", "decimals": 1 } } }
+  ],
+  "series": [
+    { "id": "modelBase", "mark": "line", "dataKey": "attributionModelBase", "curve": "monotone", "strokeWidth": 3,
+      "color": { "gradient": { "from": "#4472C4", "to": "#4472C400", "direction": "vertical" } } },
+    { "id": "allocation", "mark": "line", "dataKey": "allocation", "curve": "monotone" },
+    { "id": "selection", "mark": "line", "dataKey": "selection", "curve": "monotone" },
+    { "id": "currency", "mark": "line", "dataKey": "currency", "curve": "monotone" },
+    { "id": "marketTiming", "mark": "line", "dataKey": "marketTiming", "curve": "monotone", "strokeDash": "4 4" }
+  ],
+  "seriesMeta": {
+    "modelBase": { "label": "Attribution-Model Base" },
+    "allocation": { "label": "Allocation", "color": { "palette": 1 } },
+    "selection": { "label": "Selection", "color": { "palette": 2 } },
+    "currency": { "label": "Currency", "color": { "palette": 3 } },
+    "marketTiming": { "label": "Market Timing", "color": { "palette": 4 } }
+  },
+  "references": [ { "mark": "line", "axis": "y", "value": 0 } ],
+  "legend": { "show": true, "position": "right", "title": "Series by:", "subtitle": "(Column Names)", "interactive": true }
+}
