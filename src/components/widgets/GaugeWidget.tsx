@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource react */
 "use client";
 
 import { formatValue, type ValueFormat } from "../../logic/format";

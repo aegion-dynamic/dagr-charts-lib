@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource react */
 import * as React from "react";
 
 import { cn } from "./cn";

@@ -1,6 +1,6 @@
 {
   "name": "@dagr/charts-lib",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DAGR chart kit: the dagr-chart-spec and widget catalogue, chart logic, theme tokens, and the React chart components.",
   "license": "UNLICENSED",
   "private": true,

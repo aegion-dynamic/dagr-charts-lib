@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource react */
 import { cn } from "./cn";
 
 function Skeleton({

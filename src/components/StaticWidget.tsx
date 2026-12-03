@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource react */
 /**
  * Renders one widget from rows you already have, with no dashboard renderer: it keeps the
  * params the widget writes (filters) or selects (select interactions, with toggle) in local

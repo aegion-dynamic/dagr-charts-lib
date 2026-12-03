@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource react */
 "use client";
 
 import { useRef, useState, type ReactNode, type ReactElement } from "react";

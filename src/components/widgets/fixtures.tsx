@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource react */
 /**
  * Story fixtures for the dashboard widgets: rows shaped like the bundle data
  * sources (portfolio.returns, risk.var-by-desk, risk.exposure) and a harness

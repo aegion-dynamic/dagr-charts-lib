@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource react */
 /**
  * Renders a dagr-chart-spec document (docs/chart-spec.md) with this package's widgets.
  *

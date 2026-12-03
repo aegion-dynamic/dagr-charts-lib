@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource react */
 "use client";
 
 import { useMemo, useState } from "react";

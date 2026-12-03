@@ -18,7 +18,7 @@ How the two specs relate: [mapping.md](docs/mapping.md). Adding a chart: [adding
 The package ships TypeScript source and is installed from git by tag:
 
 ```json
-"@dagr/charts-lib": "git+https://github.com/aegion-dynamic/dagr-charts-lib.git#v0.1.0"
+"@dagr/charts-lib": "git+https://github.com/aegion-dynamic/dagr-charts-lib.git#v0.1.1"
 ```
 
 The repo is private: CI, Amplify and Docker builds need a token with read access (for example
@@ -86,6 +86,11 @@ const registry = createWidgetRegistry();
 registerChartWidgets(registry);              // every catalogue type with a component
 registry.register({ type: "text.markdown@1", component: MarkdownWidget, label: "Text", usesData: false });
 ```
+
+### Vite
+
+Component files carry `@jsxRuntime automatic @jsxImportSource react` pragmas, so they compile with the automatic JSX runtime even
+where a bundler transforms `node_modules` with the classic one (Storybook, Vite without `include`).
 
 ## Develop
 

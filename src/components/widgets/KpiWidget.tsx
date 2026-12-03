@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource react */
 "use client";
 
 import { ArrowDownRight, ArrowRight, ArrowUpRight, CircleAlert, CircleCheck } from "lucide-react";
